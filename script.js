@@ -69,21 +69,21 @@ setInterval(function(){
 
 // => A callback is a function passed as an argument to another function to be executed later.
 
-function getUser(callback) {
-    setTimeout(function(){
-        var user = {
-            name : "David",
-            age : 25
-        }
-        callback(user)
-    },2000)
-}
+// function getUser(callback) {
+//     setTimeout(function(){
+//         var user = {
+//             name : "David",
+//             age : 25
+//         }
+//         callback(user)
+//     },2000)
+// }
 
-function displayUser(user) {
-    console.log("User " + user.name)
-}
+// function displayUser(user) {
+//     console.log("User " + user.name)
+// }
 
-getUser(displayUser)
+// getUser(displayUser)
 
 // 1 - getUser() is called
 // 2 - A timer is scheduled 
@@ -93,13 +93,13 @@ getUser(displayUser)
 
 // The problem ====> Callback Hell
 // It is hard to read , maintain and handle errors with nested callbacks
-getPerson(function(person){
-    getPosts(person.id , function(posts){
-        getComments(posts[0].id , function(comments){
-            displayComments(comments)
-        })
-    })
-})
+// getPerson(function(person){
+//     getPosts(person.id , function(posts){
+//         getComments(posts[0].id , function(comments){
+//             displayComments(comments)
+//         })
+//     })
+// })
 
 
 
@@ -111,16 +111,108 @@ getPerson(function(person){
 
 // Creating a Promise
 
-var myPromise = new Promise(function (resolve , reject) {
+// var myPromise = new Promise(function (resolve , reject) {
     
-    setTimeout(function () {
-        var success = true
-        if (success) {
-            resolve("Operation succeeded")
-        } else {
-            reject("Something went wrong")
-        }
+//     setTimeout(function () {
+//         var success = true
+//         if (success) {
+//             resolve("Operation succeeded")
+//         } else {
+//             reject("Something went wrong")
+//         }
+//     },2000)
+// })
+
+// console.log(myPromise)
+
+// resolve(value) : Marks the Promise as fulfilled with a result
+// reject(reason) : Marks the Promise as rejected with a reason , usually an Error
+
+// Consuming a Promise
+
+// .then() : Is used to handle the successful result of a Promise
+
+
+var promise = new Promise(function (resolve , reject) {
+    
+    setTimeout(function(){
+        resolve("Payment successful")
     },2000)
 })
 
-// Consuming a Promise
+// consume promise using .then()
+
+// promise.then(function (result){
+//     console.log(result)
+// })
+
+// 1 - Create a Promise -> The Promise starts pending -> After 2 seconds resolve() is called -> The Promise becomes fulfilled -> .then() receives the resolved value -> The callback executes
+
+
+// var getUser = new Promise(function (resolve , reject) {
+//         setTimeout(function(){
+//             resolve({
+//                 id : 1 ,
+//                 name : "Alice",
+//                 age : 24
+//             })
+//         },1000)
+// })
+
+
+// getUser.then(function (user) {
+//     console.log(user.name)
+// })
+
+// What does .then() returns ??
+
+// => Every call to .then() returns new Promise ( allows us to chain operations)
+
+Promise.resolve(10)
+.then(function (number){
+    console.log(number) // 10
+    return number + 2 // 12
+}).then(function (result){
+    console.log(result) // 12
+    return result * 5
+}).then(function (finalResult){
+    console.log(finalResult)
+})
+
+
+// .catch() : Handles a rejected Promise or an error
+
+
+var myPromise = new Promise(function (resolve , reject) {
+    setTimeout(function(){
+        reject("Payment failed!!")
+    },2000)
+})
+
+
+myPromise
+.then(function (result) {
+    console.log(result)
+})
+.catch(function (error) {
+    console.log(error)
+})
+
+
+function checkAge(age) {
+    return new Promise(function(resolve , reject){
+        if (age >= 18) {
+            resolve("Access granted")
+        } else {
+            reject(new Error("You must be 18 or older"))
+        }
+    })
+}
+
+checkAge(22)
+.then(function (message) {
+    console.log(message)
+})
+.catch(function (error) {
+    console.log(error.message)
+})
