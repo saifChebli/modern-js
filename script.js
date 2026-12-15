@@ -168,16 +168,16 @@ var promise = new Promise(function (resolve , reject) {
 
 // => Every call to .then() returns new Promise ( allows us to chain operations)
 
-Promise.resolve(10)
-.then(function (number){
-    console.log(number) // 10
-    return number + 2 // 12
-}).then(function (result){
-    console.log(result) // 12
-    return result * 5
-}).then(function (finalResult){
-    console.log(finalResult)
-})
+// Promise.resolve(10)
+// .then(function (number){
+//     console.log(number) // 10
+//     return number + 2 // 12
+// }).then(function (result){
+//     console.log(result) // 12
+//     return result * 5
+// }).then(function (finalResult){
+//     console.log(finalResult)
+// })
 
 
 // .catch() : Handles a rejected Promise or an error
@@ -190,13 +190,13 @@ var myPromise = new Promise(function (resolve , reject) {
 })
 
 
-myPromise
-.then(function (result) {
-    console.log(result)
-})
-.catch(function (error) {
-    console.log(error)
-})
+// myPromise
+// .then(function (result) {
+//     console.log(result)
+// })
+// .catch(function (error) {
+//     console.log(error)
+// })
 
 
 function checkAge(age) {
@@ -209,10 +209,42 @@ function checkAge(age) {
     })
 }
 
-checkAge(22)
-.then(function (message) {
-    console.log(message)
-})
-.catch(function (error) {
+// checkAge(22)
+// .then(function (message) {
+//     console.log(message)
+// })
+// .catch(function (error) {
+//     console.log(error.message)
+// })
+
+
+Promise.reject(new Error("Server unavailable"))
+.catch(function(error){
     console.log(error.message)
+    return "Using backup data"
+}).then(function (result){
+    console.log(result)
 })
+
+// error recovery
+
+
+// .finally() : executes when the Promise settles whether fulfilled or rejected
+
+var payment = new Promise(function(resolve , reject) {
+    setTimeout(function(){
+        reject("Payment failed!")
+    },2000)
+})
+
+payment.then(function(result){
+    console.log(result) // Payment successful
+}).catch(function(error){
+    console.log(error)
+}).finally(function(){
+    console.log("Payment process finished")
+})
+
+
+
+// Promise.all() : Imagine that we need three API resources
